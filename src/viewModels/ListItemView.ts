@@ -2,10 +2,16 @@ import { MediaModel } from '../models/interfaces/MediaModel'
 import { ListItemViewModel } from './interfaces/ListItemViewModel'
 
 const ListItemView = (media: MediaModel): ListItemViewModel => {
+  const getLink = (): string => {
+    return media.type === 'movie' ? `/movie/${media.id}` : `/show/${media.id}`
+  }
+
   return {
-    link: `/details/${media.id}`,
+    link: getLink(),
     title: media.title,
-    posterImage: media.posterImage
+    overview: media.overview,
+    posterImage: media.posterImage,
+    backgroundImage: media.backgroundImage
   }
 }
 
