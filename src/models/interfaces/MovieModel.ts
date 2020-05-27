@@ -3,7 +3,6 @@ export interface MovieModel {
   title: string
   originalTitle: string
   overview: string
-  tagline: string
   releaseDate: Date
   posterImage: string
   backgroundImage: string
