@@ -4,7 +4,8 @@ import { ArrowBack } from '@material-ui/icons'
 import { makeStyles } from '@material-ui/core/styles'
 
 type Props = {
-  onBack: () => void
+  onClick: () => void
+  hasFocus?: boolean
 }
 
 const useStyles = makeStyles((theme) => ({
@@ -15,6 +16,27 @@ const useStyles = makeStyles((theme) => ({
     '&:hover, &:focus': {
       backgroundColor: 'rgb(144, 206, 161)'
     },
+    position: 'absolute',
+    top: '5%',
+    left: '3%',
+    zIndex: 10,
+    width: '5rem',
+    height: '5rem',
+    fontSize: '1.2rem',
+    fontWeight: 'bold',
+    fontFamily: 'Poppins'
+  },
+  buttonFocused: {
+    marginBottom: theme.spacing(10),
+    backgroundColor: 'rgb(144, 206, 161)',
+    color: 'rgb(32, 32, 32)',
+    '&:hover, &:focus': {
+      backgroundColor: 'rgb(144, 206, 161)'
+    },
+    position: 'absolute',
+    top: '5%',
+    left: '3%',
+    zIndex: 10,
     width: '5rem',
     height: '5rem',
     fontSize: '1.2rem',
@@ -27,10 +49,10 @@ const useStyles = makeStyles((theme) => ({
   }
 }))
 
-const BackButton = ({ onBack }: Props): JSX.Element => {
+const BackButton = ({ onClick, hasFocus = false }: Props): JSX.Element => {
   const classes = useStyles()
   return (
-    <IconButton onClick={onBack} className={classes.button}>
+    <IconButton onClick={onClick} className={hasFocus ? classes.buttonFocused : classes.button}>
       <ArrowBack className={classes.icon} />
     </IconButton>
   )
