@@ -1,4 +1,7 @@
 # Movies App Demo
+
+> **Live demo:** [https://movies-app-demo-ershubhamkrsahu.vercel.app](https://movies-app-demo-ershubhamkrsahu.vercel.app)
+
 Welcome to Movies App Demo project :wave:
 
 ### What is it about?
